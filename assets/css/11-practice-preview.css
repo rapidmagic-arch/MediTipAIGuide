@@ -1,0 +1,25 @@
+/* 11-practice-preview.css — shared expandable in-page file reader */
+.download-grid{grid-template-columns:minmax(0,1fr)}
+.practice-preview{min-width:0;width:100%;border:1px solid #cbdcde;border-radius:9px;background:#fff;margin:0;overflow:hidden}
+.practice-preview>summary{display:flex;align-items:center;gap:11px;padding:12px 14px;cursor:pointer;list-style:none;color:var(--navy);min-width:0}
+.practice-preview>summary::-webkit-details-marker{display:none}
+.practice-preview>summary:hover,.practice-preview[open]>summary{background:#eff7f7}
+.practice-preview>summary:focus-visible{outline:3px solid #529c9d;outline-offset:-3px}
+.practice-file-mark{flex:none;background:#e2f0ef;color:#176a6c;border-radius:6px;padding:6px;min-width:38px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.4px}
+.practice-file-info{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.practice-file-info strong{font-size:14px;line-height:1.4}
+.practice-file-info small{font-size:11px;color:var(--muted)}
+.practice-state{flex:none;font-size:12px;font-weight:700;color:var(--teal);display:flex;gap:7px;align-items:center}
+.practice-state::after{content:'▾';font-size:14px}.practice-preview[open]>summary .practice-state::after{transform:rotate(180deg)}
+.practice-open,.practice-preview[open]>summary .practice-closed{display:none}.practice-preview[open]>summary .practice-open{display:inline}
+.practice-preview-body{padding:12px;border-top:1px solid #cbdcde;background:#f8fbfb;min-width:0}
+.practice-codebox{margin:0;border-color:#d2dfe3}.practice-codebox .codebar{flex-wrap:wrap;gap:7px}.practice-codebox .codebar>span{flex:1;min-width:110px;overflow-wrap:anywhere}
+.practice-original{font-family:inherit;font-size:14px;color:#314957;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-height:480px;overflow:auto;background:white}
+.practice-preview-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.practice-archive-note{font-size:12px;color:var(--muted)}
+.practice-preview a.practice-download{display:inline-flex;align-items:center;width:auto;padding:5px 10px;gap:4px;border:1px solid #b8d7d5;background:#fff;border-radius:5px;color:#176a6c;font-weight:700;font-size:12px;text-decoration:none;white-space:normal}
+.practice-preview a.practice-download:hover{background:#e7f3f2;border-color:var(--teal)}
+.practice-member-list{display:grid;gap:7px}.practice-member>summary{padding:9px 11px}.practice-member .practice-file-info strong{font-size:13px}.practice-member .practice-file-info small{display:none}
+.setup-links>.practice-preview{flex:1 1 100%}
+.practice-shelf:has(.practice-preview[open]){break-inside:auto}
+@media(max-width:600px){.practice-preview>summary{padding:10px;gap:8px}.practice-file-mark{min-width:32px;padding:5px}.practice-preview-body{padding:8px}.practice-original{font-size:13px;padding:11px;max-height:360px}.practice-state{font-size:11px}}
+@media print{.practice-state,.practice-preview .copy,.practice-preview .practice-download{display:none!important}.practice-preview[open]{break-inside:auto}.practice-original{max-height:none;overflow:visible}.practice-preview-body{background:white}}

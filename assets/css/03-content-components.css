@@ -1,0 +1,44 @@
+/* 03-content-components.css — MEDiTIP */
+.content-section h2{font-size:23px;line-height:1.5;letter-spacing:-.7px;color:var(--navy);margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid #b9d9d8}
+.qa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 23px;box-shadow:0 3px 8px #16364b06}
+.qnum{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1px}
+.qa h3{font-size:17px;line-height:1.55;margin:5px 0 12px;letter-spacing:-.4px;color:var(--navy)}
+.answer{color:#415664;font-size:14px;line-height:1.85}
+.answer p{margin:0 0 9px}
+.answer p:last-child{margin-bottom:0}
+.manual .content-section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:26px 30px}
+.manual h3{font-size:18px;letter-spacing:-.3px;margin:26px 0 10px;color:var(--navy)}
+.manual p{margin:10px 0}
+.manual ol,.manual ul{padding-left:26px}
+.manual li{margin:7px 0;padding-left:4px}
+.manual li::marker{font-weight:700;color:var(--teal)}
+.capture{margin:22px 0;background:#f9fbfc;border:1px dashed #83a8b2;border-radius:11px;overflow:hidden}
+.capture-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #b8cdd2;padding:8px 14px;font-size:11px;font-weight:700;letter-spacing:.7px;color:var(--teal)}
+.pending{color:var(--amber);background:#fff4d9;border-radius:12px;padding:1px 8px;letter-spacing:0}
+.capture-body{min-height:145px;padding:20px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:5px;color:#55717c}
+.capture-icon{font-size:30px;line-height:1;color:#91afb8}
+.capture-body b{font-size:13px}
+.capture-body small{font-size:12px;color:#7b8c93}
+.callout{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;margin:16px 0;background:var(--pale);border-left:3px solid var(--teal);border-radius:4px;font-size:14px}
+.callout b{white-space:nowrap;color:var(--teal)}
+.callout.warn{background:#fff7e6;border-color:#bc870f}
+.callout.warn b{color:#906008}
+.codebox{border:1px solid #cad8df;border-radius:9px;overflow:hidden;margin:15px 0}
+.codebar{background:#e6edf1;padding:7px 13px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#536773;font-weight:700}
+.copy{border:1px solid #bacbd2;background:white;padding:3px 11px;border-radius:5px;font-size:12px;color:var(--navy)}
+pre{background:#f5f8fa;margin:0;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.75}
+code{font-family:Consolas,"Noto Sans CJK KR",monospace}
+p code,li code{background:#edf3f6;padding:1px 4px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid #d9e4e8;padding:10px 12px;vertical-align:top;text-align:left}
+th{background:#e7f2f2;color:#1b525b}
+td{background:white}
+.faq .content-section:last-child{font-size:13px;color:var(--muted);padding:18px;background:#fff;border-radius:10px}
+.faq .content-section:last-child h2{font-size:17px}
+.hidden{display:none}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding:15px 0}
+.printbtn{border:1px solid #b9cdd3;border-radius:7px;background:white;color:#234b5d;padding:8px 14px;font-size:12px;margin-top:15px;width:100%}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:18px 4%;gap:14px}.sidebar{position:static;max-height:none;display:none}.hero h1{font-size:28px;max-width:100%}.qa-grid{grid-template-columns:1fr}.topstatus{display:none}header{padding:0 3%;gap:12px}.brand{font-size:16px}.tabs button{padding:8px;font-size:12px}.manual .content-section{padding:20px}.hero{padding:26px}}
+@media(max-width:480px){header{height:auto;padding:12px;flex-wrap:wrap;gap:8px}.tabs{flex-basis:100%}.tabs button{flex:1}.hero h1{font-size:24px}.hero{padding:22px}.manual .content-section{padding:16px}.callout{display:block}.callout b{display:block}.qa{padding:18px}th,td{padding:6px;font-size:12px}}
+@media print{body{background:white;font-size:11pt}header,.sidebar,.copy{display:none!important}.layout{display:block;max-width:none;padding:0}.hidden{display:block!important}.hero{background:#e6f1f1!important;color:#153047;padding:20px;border-radius:0}.hero p,.eyebrow{color:#355768}.chips span{border-color:#91b5b5}.qa-grid{display:block}.qa{margin:0 0 10px;break-inside:avoid}.manual .content-section{padding:10px;border:none}.capture,.callout,.codebox,table{break-inside:avoid}.page.manual{break-before:page}.content-section h2{break-after:avoid}.hero:after{display:none}footer{display:none}}

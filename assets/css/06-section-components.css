@@ -1,0 +1,51 @@
+/* 06-section-components.css — MEDiTIP */
+:root{--header-height:68px}
+html{scroll-padding-top:92px}
+header{gap:20px}
+.brand{color:white;text-decoration:none}
+.tabs{flex-wrap:wrap;gap:3px}
+.tabs a{display:block;text-decoration:none;color:#c7d9df;padding:8px 11px;border-radius:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.tabs a.active,.tabs a:hover{background:#e6f2f0;color:#135c60}
+.layout{padding-bottom:45px}
+.page + .page{margin-top:30px}
+.section-title{font-size:22px;color:var(--navy);margin:22px 0 10px}
+.chapter-heading{margin:26px 0 10px;padding:0 0 8px;border-bottom:2px solid #b9d9d8;color:var(--navy);font-size:23px;line-height:1.5}
+.section-index{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.section-index a,.subnav a{display:inline-block;border:1px solid #cbdce0;background:white;border-radius:7px;padding:7px 12px;text-decoration:none;font-size:13px}
+.section-index a:hover,.subnav a:hover{border-color:var(--teal);background:var(--pale)}
+.nav-caption{font-size:12px;color:var(--muted);margin:14px 0 4px}
+.sidebar a.sub{padding:5px 12px 5px 24px;font-size:12px}
+.mobile-jump{display:none}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.home-card{display:block;background:white;border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-decoration:none;color:var(--ink);box-shadow:0 3px 8px #16364b06;min-width:0}
+.home-card:hover{border-color:var(--teal);background:#f9fcfc}
+.home-card small{color:var(--teal);font-weight:800;letter-spacing:1px}
+.home-card h3{font-size:20px;line-height:1.4;margin:6px 0;color:var(--navy)}
+.home-card p{font-size:14px;color:var(--muted);margin:0 0 10px}
+.home-card .arrow{color:var(--teal);font-weight:700;font-size:13px}
+.search-panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:20px 0;position:relative}
+.search-row{display:flex;gap:8px;align-items:center}
+.search-row input{width:100%;min-width:0;font:inherit;border:1px solid #9ebbc2;border-radius:8px;padding:11px 13px;color:var(--ink)}
+.search-row button,.topic-button{border:1px solid #b9cdd3;background:white;color:var(--navy);padding:8px 12px;border-radius:7px;white-space:nowrap}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.topic-button{font-size:13px;white-space:normal}
+.topic-button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.search-count{margin:9px 0 0;font-size:13px;color:var(--muted)}
+.faq-topic{margin:24px 0 34px}
+.faq-topic h2{font-size:22px;color:var(--navy);padding-bottom:8px;border-bottom:2px solid #b9d9d8}
+.no-results{padding:26px;background:#fff;border:1px dashed #b9cdd3;border-radius:10px;color:var(--muted)}
+.ref-group{margin:26px 0}
+.ref-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 19px;margin:10px 0;scroll-margin-top:100px}
+.ref-card h3{font-size:17px;margin:0 0 5px}
+.ref-card p{margin:4px 0;color:var(--muted);font-size:13px}
+.ref-card a.external{font-weight:700}
+.ref-back{font-size:12px}
+.section-footer{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px}
+.section-footer a{font-size:13px}
+.real-capture{display:block;width:calc(100% - 28px);height:auto;margin:0 14px 12px;border-radius:8px;border:1px solid var(--line)}
+.capture-status{color:#79530b;font-size:12px}
+.editor-only{background:#fff7e6;border:1px solid #e5cd95;padding:12px 16px;border-radius:8px;margin:20px 0}
+.page.manual{break-before:auto}
+.chapter{scroll-margin-top:100px}
+.chapter .content-section{margin:0 0 26px}
+.sidebar .printbtn{margin-bottom:12px}

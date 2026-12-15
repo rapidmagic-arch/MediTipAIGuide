@@ -1,0 +1,24 @@
+/* 04-page-controls.css — MEDiTIP */
+[hidden]{display:none!important}
+.page{min-width:0}
+.topstatus{font-size:11px}
+.pagehead{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px;gap:12px}
+.pagehead span{color:var(--muted);font-size:13px}
+.pagehead select{max-width:70%;font:inherit;font-size:13px;border:1px solid #b9cdd3;border-radius:7px;background:white;padding:8px;color:var(--navy)}
+.page-nav{display:flex;justify-content:space-between;gap:12px;margin:24px 0}
+.page-nav button{border:1px solid #b9cdd3;border-radius:7px;background:white;padding:10px 16px;color:var(--navy);font-size:13px}
+.page-nav button:disabled{opacity:.4;cursor:default}
+.navgroup{margin:15px 0 4px;color:var(--teal);font-size:11px;font-weight:800;padding-left:10px}
+.sidebar a.current{background:#e6f2f0;border-color:var(--teal);color:#135c60;font-weight:700}
+.manual .content-section h2{margin-top:0}
+.tablewrap{overflow-x:auto}
+.source{font-size:12px;color:var(--muted)}
+.content-section .callout ol{margin:0}
+.capture{min-height:168px}
+.hero h1{max-width:100%;font-size:30px}
+.faq .content-section:last-child{font-size:inherit;padding:0;background:transparent}
+.faq .content-section:last-child h2{font-size:23px}
+.editor-label{font-size:12px;color:#906008}
+.mobile-nav{display:none}
+@media(max-width:900px){.mobile-nav{display:block;width:100%;max-width:100%!important}.pagehead{flex-wrap:wrap}.hero h1{font-size:25px}}
+@media print{[hidden]{display:block!important}.pagehead,.page-nav,.editor-page{display:none!important}.page{break-before:page}.page:first-child{break-before:auto}.hero{break-inside:avoid}.manual .content-section{padding:0}.faq .qa-grid{display:block}.capture{min-height:100px}.capture-body{min-height:90px}.hero h1{font-size:22px}}
