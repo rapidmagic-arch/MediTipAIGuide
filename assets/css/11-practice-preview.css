@@ -23,3 +23,12 @@
 .practice-shelf:has(.practice-preview[open]){break-inside:auto}
 @media(max-width:600px){.practice-preview>summary{padding:10px;gap:8px}.practice-file-mark{min-width:32px;padding:5px}.practice-preview-body{padding:8px}.practice-original{font-size:13px;padding:11px;max-height:360px}.practice-state{font-size:11px}}
 @media print{.practice-state,.practice-preview .copy,.practice-preview .practice-download{display:none!important}.practice-preview[open]{break-inside:auto}.practice-original{max-height:none;overflow:visible}.practice-preview-body{background:white}}
+
+/* Attachment text stays separate from the prompt; direct download and copy. */
+.attachment-codebox .codebar{gap:8px;flex-wrap:wrap}
+.attachment-codebox .codebar>span:first-child{flex:1;min-width:120px}
+.attachment-actions{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.attachment-actions .attachment-download{display:inline-flex;align-items:center;border:1px solid #bacbd2;background:#fff;padding:3px 10px;border-radius:5px;font-size:12px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.attachment-actions .attachment-download:hover{background:#e7f3f2}
+.attachment-reference{font-size:13px;margin:8px 0 16px}
+@media print{.attachment-actions{display:none!important}}

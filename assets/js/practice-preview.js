@@ -2,6 +2,12 @@
 window.MEDITIP_UI = window.MEDITIP_UI || {};
 window.MEDITIP_UI['practice-preview'] = function () {
   const files = window.MEDITIP_PRACTICE || {};
+  // Lesson input, copy and download preview use the same bundled source.
+  document.querySelectorAll('.codebox[data-practice-file]').forEach(box => {
+    const item = files[box.dataset.practiceFile];
+    const target = box.querySelector('pre code') || box.querySelector('pre');
+    if (item?.kind === 'text' && target) target.textContent = item.text;
+  });
   const make = (tag, cls, text) => { const el = document.createElement(tag); if(cls) el.className=cls; if(text!==undefined) el.textContent=text; return el; };
   // 배포 대상 파일이 GitHub에 실제 등록되었음을 확인한 뒤 published를 true로 변경합니다.
   // 로컬 시안에서는 원래 파일과 내부 열람 기능을 그대로 사용합니다.
@@ -38,7 +44,7 @@ window.MEDITIP_UI['practice-preview'] = function () {
     }
     details.append(body); return details;
   }
-  document.querySelectorAll('a[download]').forEach(a=>{
+  document.querySelectorAll('a[download]:not([data-direct-practice])').forEach(a=>{
     const href=a.getAttribute('href'); if(!href || !/(?:^|\/)practice\//.test(href)) return;
     const name=decodeURIComponent(href.split('/').pop()); if(!files[name]) return;
     const label=(a.querySelector('b')?.textContent || a.textContent).replace(/\s*[↓↗→]\s*$/,'').replace(/\s*받기$/,'').trim();

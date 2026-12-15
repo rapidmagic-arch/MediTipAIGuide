@@ -1,0 +1,18 @@
+/* 16-disclosure.css — make educational disclosure controls explicit.
+   Keep native details semantics; do not alter simulated product UI. */
+.instruction-details{padding:0;overflow:hidden}
+.instruction-details>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;list-style:none;line-height:1.5;background:#f5faf9;border-radius:8px;min-height:44px;color:var(--navy)}
+.instruction-details>summary::-webkit-details-marker{display:none}
+.instruction-details>summary::after{content:'내용 보기 ▾';flex:none}
+.instruction-details[open]>summary::after{content:'접기 ▴'}
+.instruction-details[open]>summary{border-radius:8px 8px 0 0;border-bottom:1px solid var(--line);background:#e7f3f2}
+.instruction-details .codebox{margin:12px 14px 14px}
+.instruction-details>summary::after, .practice-preview>summary .practice-state, details.faq-dialogue>summary .faq-dialogue-state{border:1px solid #9fc6c4;border-radius:6px;padding:5px 9px;background:#fff;color:#086e70;font-size:12px;font-weight:700;line-height:1.45;white-space:nowrap}
+/* FAQ uses its existing open/closed labels; retain its native toggle. */
+details.faq-dialogue[open]>summary .faq-dialogue-state{font-size:0}
+details.faq-dialogue[open]>summary .faq-dialogue-state::after{font-size:12px}
+.instruction-details>summary:hover,.practice-preview>summary:hover,.faq-dialogue>summary:hover{background:#eaf5f4}
+.instruction-details>summary:focus-visible,.practice-preview>summary:focus-visible,.faq-dialogue>summary:focus-visible{outline:2px solid #087576;outline-offset:-3px}
+.instruction-details>summary:hover::after,.practice-preview>summary:hover .practice-state,.faq-dialogue>summary:hover .faq-dialogue-state{background:#dceeed;border-color:#087576}
+@media(max-width:600px){.instruction-details>summary{padding:10px;gap:7px;font-size:14px}.instruction-details .codebox{margin:10px}.instruction-details>summary::after,.practice-preview>summary .practice-state,details.faq-dialogue>summary .faq-dialogue-state{padding:4px 6px;font-size:11px}details.faq-dialogue[open]>summary .faq-dialogue-state{font-size:0}details.faq-dialogue[open]>summary .faq-dialogue-state::after{font-size:11px}}
+@media print{.instruction-details>summary::after,.faq-dialogue-state{display:none!important}}
