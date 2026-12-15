@@ -21,6 +21,29 @@ window.MEDITIP_UI['practice-preview'] = function () {
     } else { a.href=href; a.download=name; }
     return a;
   };
+  // Download exact bundled UTF-8 bytes, not the file:// URL. A direct file URL
+  // may navigate instead of downloading in browsers that restrict local origins.
+  // Keep native ZIP download unchanged; the ZIP contains the same source files.
+  document.addEventListener('click', event => {
+    const a = event.target.closest('a[download]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (!/(?:^|\/)practice\//.test(href)) return;
+    const name = decodeURIComponent(href.split('/').pop());
+    const item = files[name];
+    if (!item || item.kind !== 'text') return;
+    event.preventDefault();
+    const save = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([item.bom ? "\uFEFF" : "", item.text], {type: 'application/octet-stream'}));
+    save.href = url;
+    save.download = name;
+    save.hidden = true;
+    document.body.appendChild(save);
+    try { save.click(); } finally {
+      save.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+  });
   function panel(name, href, label, nested=false) {
     const item=files[name]; if(!item) return null;
     const details=make('details','practice-preview'+(nested?' practice-member':''));

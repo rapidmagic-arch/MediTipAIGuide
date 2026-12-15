@@ -39,3 +39,5 @@
 @media (max-width:650px) {
   .manual .u-figure .reference-scene .slack-dialog-ref > section { padding: 10px 12px; }
 }
+
+.capture .mention-demo #mention-attach{flex:none;border:0;border-radius:50%;width:30px;height:30px;background:transparent;color:#ddd;font-size:22px}.capture .mention-demo [hidden]{display:none!important}.practice-outcome .mention-result table{width:100%;table-layout:fixed;font-size:.9em}.practice-outcome .mention-result td,.practice-outcome .mention-result th{overflow-wrap:anywhere}
