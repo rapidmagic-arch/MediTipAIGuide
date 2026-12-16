@@ -49,3 +49,12 @@ header{gap:20px}
 .chapter{scroll-margin-top:100px}
 .chapter .content-section{margin:0 0 26px}
 .sidebar .printbtn{margin-bottom:12px}
+
+/* Company MCP concept diagram: responsive and independent of simulator. */
+.mcp-flow{display:grid;gap:8px;max-width:760px;margin:16px auto 20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#f4f8f9;text-align:center}
+.mcp-node{display:grid;gap:4px;min-width:0;padding:13px 9px;border:1px solid #bdd4d8;border-radius:8px;background:#fff;color:var(--navy);overflow-wrap:anywhere}
+.mcp-node strong{font-size:16px}.mcp-node span{font-size:13px;line-height:1.5;color:var(--muted)}
+.mcp-gateway{background:var(--pale);border-color:var(--teal)}
+.mcp-arrow{display:grid;gap:2px;color:var(--teal);font-weight:700;font-size:21px;line-height:1.2}.mcp-arrow small{font-size:12px;font-weight:500;line-height:1.5}
+.mcp-systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:540px){.mcp-systems{grid-template-columns:1fr}.mcp-flow{padding:10px}}
