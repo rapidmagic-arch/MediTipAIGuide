@@ -2,6 +2,51 @@
 window.MEDITIP_UI = window.MEDITIP_UI || {};
 window.MEDITIP_UI['practice-preview'] = function () {
   const files = window.MEDITIP_PRACTICE || {};
+  // Archive display labels follow the lesson download titles; shared files appear once.
+  const memberLabels = Object.freeze({
+    "preparation-checklist.md": "사전 준비 | 교육 전 준비 체크리스트",
+    "summary-prompt.txt": "1강 | 주간 업무보고 요약 요청문",
+    "report-review-prompt.txt": "1·2강 | 주간 업무보고 검토 요청문",
+    "weekly-report-source.txt": "1·2·3강 | 실습용 주간 업무보고 원문",
+    "personal-instruction-example.txt": "2강 | 개인 지침 예시",
+    "instruction-comparison-prompt.txt": "2강 | 개인 지침 설정 전후 비교 요청문",
+    "project-instruction-example.txt": "2강 | 프로젝트 지침 예시",
+    "project-setup-prompt.txt": "2강 | 프로젝트 환경 구성 요청문",
+    "meta-prompt-example.txt": "2강 | 메타 프롬프트 예시",
+    "model-selection-prompt.txt": "3강 | 업무별 모델 선택 도움 요청문",
+    "reasoning-review-prompt.txt": "3강 | 동일 조건 모델 비교 요청문",
+    "reasoning-record.csv": "3강 | 모델·추론 비교 기록지",
+    "RULE.txt": "4·7강 | 문서 검토 기준",
+    "SRC.txt": "4·7강 | 실습용 승인 원본",
+    "DRAFT.txt": "4·7강 | 실습용 변경 안내문 초안",
+    "review-six-fields.txt": "4강 | 여섯 요소 검토 요청 포맷",
+    "review-retry.txt": "4강 | 기존 기준 재적용·재실행 요청문",
+    "plugin-selection-prompt.txt": "5강 | 업무에 맞는 플러그인 탐색 요청문",
+    "drive-read-prompt.txt": "5강 | Drive 원문 확인 요청문",
+    "drive-practice-source.txt": "5강 | Drive 조회 실습용 원문",
+    "manual-interview-prompt.txt": "6강 | 업무 매뉴얼 작성 요청문",
+    "meeting-manual-example.md": "6강 | 회의록 매뉴얼 작성 예시",
+    "skill-instruction-template.md": "6강 | Skill 지침 기본 포맷",
+    "skill-create-prompt.txt": "6강 | 자연어 Skill 생성 요청문",
+    "skill-call-prompt.txt": "6강 | Skill 호출 요청문",
+    "skill-at-call-prompt.txt": "6강 | @ 호출 실습 요청문",
+    "skill-exception-test-prompt.txt": "6강 | Skill 예외 시험 요청문",
+    "meeting-notes-source.txt": "6강 | 실습용 회의 메모",
+    "work-review-prompt.txt": "7강 | Work 문서 검토 요청문",
+    "agent-brief.txt": "7강 | 에이전트 업무 요청 포맷",
+    "agent-instruction-example.txt": "7강 | 에이전트 지침 예시",
+    "dot-setup-prompt.txt": "7강 | Dot 업무 환경 구성 요청문",
+    "weekly-change-source.txt": "7강 | 실습용 업무 문서 변경점",
+    "slack-read-prompt.txt": "7강 | Slack 내용 확인 요청문",
+    "slack-thread-source.txt": "7강 | 실습용 Slack 회의 스레드",
+    "schedule-prompt.txt": "7강 | 예약 작업 설정 요청문",
+    "git-download-prompt.txt": "보조자료 | 교육자료 다운로드·실행 도움 요청문",
+    "git-install-prompt.txt": "보조자료 | Git 설치·확인 도움 요청문",
+    "git-version-command.txt": "보조자료 | Git 설치 확인 명령",
+    "git-clone-command.txt": "보조자료 | Git 교육자료 받기 명령",
+    "git-commands.txt": "보조자료 | Git 설치 확인·파일 비교 명령"
+});
+  const memberOrder = Object.keys(memberLabels);
   // Lesson input, copy and download preview use the same bundled source.
   document.querySelectorAll('.codebox[data-practice-file]').forEach(box => {
     const item = files[box.dataset.practiceFile];
@@ -63,7 +108,8 @@ window.MEDITIP_UI['practice-preview'] = function () {
     } else {
       tools.append(make('span','practice-archive-note',`${item.members.length}개 파일 · 항목을 눌러 내용 확인`),link(href,name,'전체 ZIP 다운로드')); body.append(tools);
       const list=make('div','practice-member-list'); const base=href.slice(0,href.lastIndexOf('/')+1);
-      item.members.forEach(member=>{ const child=panel(member,base+encodeURIComponent(member),member,true); if(child)list.append(child); }); body.append(list);
+      const rank = member => memberOrder.includes(member) ? memberOrder.indexOf(member) : memberOrder.length;
+      [...item.members].sort((a,b)=>rank(a)-rank(b)).forEach(member=>{ const child=panel(member,base+encodeURIComponent(member),memberLabels[member] || member,true); if(child)list.append(child); }); body.append(list);
     }
     details.append(body); return details;
   }
