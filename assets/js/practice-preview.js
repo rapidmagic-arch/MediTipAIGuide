@@ -4,6 +4,21 @@ window.MEDITIP_UI['practice-preview'] = function () {
   const files = window.MEDITIP_PRACTICE || {};
   // Archive display labels follow the lesson download titles; shared files appear once.
   const memberLabels = Object.freeze({
+    "automation-start.md": "자동화 실습 | 사용 순서",
+    "automation-settings.md": "자동화 실습 | 소스·스킬·전달 설정표",
+    "automation-sources.md": "자동화 실습 | 소스 선택과 실제 사건 검색 요청문",
+    "automation-skill-options.md": "자동화 실습 | 강의용 스킬 추천",
+    "automation-skill-create.txt": "자동화 실습 | 즉석 스킬 생성 요청문",
+    "automation-run.txt": "자동화 실습 | 에이전트 즉시 실행·재개 요청문",
+    "automation-schedule.txt": "자동화 실습 | 예약 실행 요청문",
+    "automation-approval.md": "자동화 실습 | Slack·이메일 확인과 승인 요청문",
+    "automation-source-a.txt": "자동화 실습 | 가상 원문 A",
+    "automation-source-b.txt": "자동화 실습 | 가상 원문 B",
+    "automation-card-template.md": "자동화 실습 | 카드 제작 기준과 원고 틀",
+    "automation-save.txt": "자동화 실습 | 결과 저장 요청문",
+    "automation-deliver.txt": "자동화 실습 | 선택 채널 전달 요청문",
+    "automation-finalize.txt": "자동화 실습 | 전체 스킬 마무리 요청문",
+    "automation-repeat.txt": "자동화 실습 | 정기 예약 요청문",
     "preparation-checklist.md": "사전 준비 | 교육 전 준비 체크리스트",
     "summary-prompt.txt": "1강 | 주간 업무보고 요약 요청문",
     "report-review-prompt.txt": "1·2강 | 주간 업무보고 검토 요청문",
